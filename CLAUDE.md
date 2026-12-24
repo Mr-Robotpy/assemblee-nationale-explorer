@@ -9,12 +9,12 @@
 
 ## Vérifications avant de pousser
 
-```bash
-ruff check scripts tests               # lint Python
-python -m unittest discover -s tests   # pipeline et contrôles statiques du front
-node --test tests/*.test.mjs           # géométrie
-npm run test:e2e                       # front dans un navigateur (après npm ci)
-```
+Utiliser la skill `verify` : `bash .claude/skills/verify/verify.sh` (`--rapide` pendant le travail).
+Prérequis : `npm ci && npx playwright install chromium` et `pip install ruff==0.16.9`.
+
+## Principes, à lire seulement si le sujet s'applique
+
+- Fonction visible : `docs/PRODUCT.md`. Interface : `docs/DESIGN.md`. Données, tiers, workflows : `docs/SECURITY.md`.
 
 ## Contraintes du projet
 
@@ -26,3 +26,7 @@ npm run test:e2e                       # front dans un navigateur (après npm ci
 - Les données générées vivent sur la branche `data`, jamais sur `main`.
 - Politique de sécurité de contenu `script-src 'self'` : ni `<script>` en ligne, ni `onclick="…"` dans le HTML produit
   (écouteurs sur des attributs `data-…`).
+
+## Compactage
+
+Conserver les fichiers modifiés, les décisions prises, les tests en échec et la prochaine étape.
